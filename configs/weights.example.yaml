@@ -1,0 +1,39 @@
+# FungiDNA-FM model weights configuration.
+#
+# Copy this file to ~/.config/fungidna/weights.yaml and point the paths at the
+# files you downloaded (see README "Model weights"). Select the variant when
+# calling the API — ``variant="unigram"`` or ``variant="snt"`` — and the loader
+# picks the matching ``backbone`` from that section. Task checkpoints are
+# released for the unigram variant only.
+#
+#   cp configs/weights.example.yaml ~/.config/fungidna/weights.yaml
+#
+# The tokenizer is shared: single-nucleotide encoding is algorithmic and needs no
+# file, so both variants read the same SentencePiece model.
+#
+# Environment overrides are variant-scoped and take precedence over this file:
+#   FUNGIDNA_UNIGRAM_BACKBONE_WEIGHTS, FUNGIDNA_SNT_BACKBONE_WEIGHTS,
+#   FUNGIDNA_UNIGRAM_CDS_WEIGHTS, ...
+# A flat ``backbone:`` key is deliberately NOT honoured — it predates variant
+# support and would make one variant silently load the other's weights.
+
+tokenizer: /path/to/tokenizer/bpe_fungi.model
+
+unigram:
+  backbone: /path/to/unigram/backbone.pt
+
+  # Downstream fine-tuned task checkpoints
+  cds: /path/to/unigram/tasks/cds/best_model.pt
+  short_cds: /path/to/unigram/tasks/short_cds/best_model.pt
+  splice_site: /path/to/unigram/tasks/splice_site/best_model.pt
+  bgc_boundary: /path/to/unigram/tasks/bgc_boundary/best_model.pt
+
+  # Taxonomy per-rank MLP heads (frozen backbone + MLP probe)
+  taxonomy_phylum: /path/to/unigram/tasks/taxonomy/phylum/mlp_best.pt
+  taxonomy_subphylum: /path/to/unigram/tasks/taxonomy/subphylum/mlp_best.pt
+  taxonomy_class: /path/to/unigram/tasks/taxonomy/class/mlp_best.pt
+  taxonomy_order: /path/to/unigram/tasks/taxonomy/order/mlp_best.pt
+  taxonomy_family: /path/to/unigram/tasks/taxonomy/family/mlp_best.pt
+
+snt:
+  backbone: /path/to/snt/backbone.pt

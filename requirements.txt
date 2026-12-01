@@ -1,0 +1,24 @@
+# Dependencies for FungiDNA-FM (pretraining, representation and downstream tasks).
+#
+# The pins below are the combination checked in this repository.
+#
+# Why these pins:
+#   * triton must match the torch 2.5.1 CUDA 12.1 build. Note that triton
+#     < 3.3 has no `triton.set_allocator`, which is why mamba-ssm 2.3.2.post1
+#     fails at import (it eagerly imports Mamba3).
+#   * mamba-ssm 2.3.1 does not import Mamba3, and its Mamba2 implementation is
+#     identical to 2.3.2.post1, so the released checkpoints load unchanged.
+#   * causal-conv1d is an *optional extra* of mamba-ssm, but the fused Mamba2
+#     path needs it at runtime; without it Mamba2 forward raises
+#     "'NoneType' object is not callable".
+#   * mamba-ssm 2.3.x imports transformers.generation.GenerateDecoderOnlyOutput,
+#     which transformers 5.x removed.
+torch==2.5.1
+triton==3.1.0
+mamba-ssm==2.3.1
+causal-conv1d==1.6.2.post1
+flash-attn==2.8.3.post1
+transformers==4.47.0
+sentencepiece==0.2.2
+numpy>=1.26.0
+pyyaml>=6.0

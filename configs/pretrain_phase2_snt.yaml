@@ -1,0 +1,33 @@
+variant: snt
+
+filtered_fasta_dir: "data/processed/phase2_filtered/"
+tokenizer_path: "data/processed/bpe_fungi.model"
+phase1_checkpoint: "checkpoints/phase1_mlm_single_nt/final_model.pt"
+resume_backbone: "checkpoints/phase2_joint_single_nt/backbone-5500.pt"
+resume_step: 5500
+output_dir: "checkpoints/phase2_joint_single_nt/"
+
+window_size: 4096
+stride: 4096
+max_seq_len: 4096
+n_species: 8
+k_per_species: 4
+seed: 42
+
+lr_backbone: 1.0e-4
+lr_projection: 5.0e-4
+warmup_steps: 5000
+total_steps: 40000
+gradient_accumulation_steps: 8
+
+min_steps: 5000
+eval_every: 1000
+early_stop_patience: 5
+early_stop_min_delta: 0.005
+
+lambda_max: 0.5
+
+wandb_project: "fungi-dna"
+wandb_run: "phase2-snt"
+log_every: 25
+save_every: 500
